@@ -1,41 +1,25 @@
-# Library Management System
+## Day 5 – Task 2: OOP Business Hierarchy
 
-## Overview
-A simple Java-based Library Management System built using Maven and Java 25.
+### OOP Concepts Demonstrated
+- **Encapsulation:** Private fields with public getter methods.
+- **Inheritance:** `PrintedBook` and `EBook` extend `LibraryItem`.
+- **Polymorphism:** Different book types override `displayDetails()`.
+- **Abstraction:** `Borrowable` interface defines borrowing and returning operations.
 
-## Features
-- Create book records.
-- Store books using an ArrayList.
-- Display book ID, title, and author.
-- Validate book details.
-- Handle invalid input without crashing.
-- Log errors using Java Logging.
-- Unit tests using JUnit 5.
+### Additional Features
+- Book borrowing and returning operations.
+- Input validation.
+- Exception handling.
+- Error logging using Java Logger.
 
-## Technologies
-- Java 25
-- Maven
-- IntelliJ IDEA
-- JUnit 5
-- Git
+### Project Classes
+- `Borrowable.java`
+- `LibraryItem.java`
+- `PrintedBook.java`
+- `EBook.java`
+- `Book.java`
+- `LibraryManagementSystem.java`
+- `BookTest.java`
 
-## Project Structure
-- `Book.java` – Book model with input validation.
-- `LibraryManagementSystem.java` – Main application entry point.
-- `BookTest.java` – Unit tests for book creation and validation.
-
-## Design Decisions
-- Used a separate `Book` class to represent book details.
-- Used `ArrayList` to store books in memory.
-- Used constructor validation to reject invalid book details.
-- Used Java Logging to record errors.
-- Used JUnit to test valid and invalid book creation.
-
-## Run the Application
-Run `LibraryManagementSystem.java` from IntelliJ IDEA.
-
-## Run Tests
-Execute `mvn test` from the project terminal.
-
-## Author
-Sujay Vignesh
+### Design Decisions
+A common parent class avoids duplicate code. The interface defines shared borrowing behavior, while each book type implements its own behavior.

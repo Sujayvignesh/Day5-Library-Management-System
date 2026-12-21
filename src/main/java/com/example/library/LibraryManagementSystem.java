@@ -10,27 +10,28 @@ public class LibraryManagementSystem {
     private static final Logger logger =
             Logger.getLogger(LibraryManagementSystem.class.getName());
 
-    private static final List<Book> books = new ArrayList<>();
-
     public static void main(String[] args) {
 
         try {
-            books.add(new Book(1, "Java Programming", "James Gosling"));
-            books.add(new Book(2, "Clean Code", "Robert C. Martin"));
+            List<LibraryItem> items = new ArrayList<>();
+
+            items.add(new PrintedBook(1, "Java Programming", "James Gosling"));
+            items.add(new EBook(2, "Clean Code", 5.5));
 
             System.out.println("LIBRARY MANAGEMENT SYSTEM");
             System.out.println("-------------------------");
 
-            for (Book book : books) {
-                System.out.println(
-                        book.getId() + " | " +
-                                book.getTitle() + " | " +
-                                book.getAuthor()
-                );
+            for (LibraryItem item : items) {
+                item.displayDetails();
+                System.out.println("-------------------------");
             }
+            PrintedBook book = new PrintedBook(3, "Effective Java", "Joshua Bloch");
 
-        } catch (IllegalArgumentException e) {
-            logger.severe("Invalid book details: " + e.getMessage());
+            book.borrowBook();
+            book.returnBook();
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            logger.severe("Library error: " + e.getMessage());
         } catch (Exception e) {
             logger.severe("Unexpected error: " + e.getMessage());
         }
