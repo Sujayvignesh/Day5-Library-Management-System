@@ -1,25 +1,28 @@
-## Day 5 – Task 2: OOP Business Hierarchy
+## Day 6 – Task 1: Collections Framework API
 
-### OOP Concepts Demonstrated
-- **Encapsulation:** Private fields with public getter methods.
-- **Inheritance:** `PrintedBook` and `EBook` extend `LibraryItem`.
-- **Polymorphism:** Different book types override `displayDetails()`.
-- **Abstraction:** `Borrowable` interface defines borrowing and returning operations.
+### Features
+- Custom generic repository using Java Generics.
+- Map implementation for storing books by ID.
+- Set implementation for unique book records.
+- Sorted List implementation for displaying books alphabetically.
+- Duplicate ID validation.
+- Empty repository handling.
+- Support for 10,000 book records.
+- Wrong-type input testing.
+- Exception handling and error logging.
 
-### Additional Features
-- Book borrowing and returning operations.
-- Input validation.
-- Exception handling.
-- Error logging using Java Logger.
+### Classes
+- `GenericRepository.java` – Generic data repository.
+- `BookRepository.java` – Book-specific repository.
+- `Book.java` – Book model.
+- `GenericRepositoryTest.java` – Edge-case unit tests.
 
-### Project Classes
-- `Borrowable.java`
-- `LibraryItem.java`
-- `PrintedBook.java`
-- `EBook.java`
-- `Book.java`
-- `LibraryManagementSystem.java`
-- `BookTest.java`
+### Testing
+JUnit 5 tests cover:
+1. Empty repository.
+2. Large input (10,000 books).
+3. Wrong-type input.
+4. Duplicate ID.
 
 ### Design Decisions
-A common parent class avoids duplicate code. The interface defines shared borrowing behavior, while each book type implements its own behavior.
+Generics provide reusable repository functionality. HashMap supports ID-based lookup, HashSet maintains unique entries, and ArrayList supports sorted book listing.
